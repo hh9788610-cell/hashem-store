@@ -1,0 +1,157 @@
+/* --- إعدادات أساسية --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* الخلفية (النار) */
+.app {
+  min-height: 100vh;
+  /* تدرج ألوان النار */
+  background: linear-gradient(-45deg, #d64545, #f5d785, #f5a585, #d66d6d);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite; /* قللنا الوقت لتبدو الحركة أسرع مثل النار */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- تنسيق البطاقة (Card) --- */
+.card {
+  /* تأثير الزجاج */
+  background: rgba(255, 255, 255, 0.15); /* شفافية بيضاء بسيطة */
+  backdrop-filter: blur(20px); /* زيادة قيمة البلور لجعل الزجاج أكثر ضبابية */
+  -webkit-backdrop-filter: blur(20px); /* لضمان عمل التأثير في متصفح سفاري */
+  
+  /* حدود زجاجية */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* ظل ليعطي عمق للزجاج */
+  
+  /* باقي التنسيقات */
+  padding: 40px 20px 20px 20px;
+  border-radius: 25px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: white;
+  margin-top: 50px;
+}
+
+.banner-bg h1 { margin-bottom: 20px; font-size: 1.8rem; letter-spacing: 2px; color: #fff; }
+
+/* --- تنسيق الصورة الدائرية (Avatar) --- */
+.avatar-wrapper {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 0 20px rgba(214, 77, 77, 0.4); /* لون ظل يتماشى مع الخلفية الجديدة */
+  margin: -90px auto 20px auto; /* دفع الصورة للأعلى لتكون نصفها فوق البطاقة */
+  overflow: hidden;
+  background: #000; /* خلفية احتياطية للصورة */
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* لضمان عدم تشوه الصورة */
+  display: block;
+  background-color: #333; /* لون رمادي يظهر إذا لم تُحمل الصورة */
+}
+
+/* --- النصوص --- */
+.welcome-section { margin-bottom: 25px; }
+.welcome-msg { opacity: 0.8; margin-top: 10px; font-size: 0.9rem; }
+
+/* --- الأزرار والروابط --- */
+.links { display: flex; flex-direction: column; gap: 12px; }
+
+.link-item {
+  display: flex; /* لجعل الأيقونة والنص جنباً إلى جنب */
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* مسافة بين الأيقونة والنص */
+  padding: 16px;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  /* حدود خفيفة تعطي فخامة */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 12px;
+}
+
+.link-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* --- تنسيق تنسيقات الألوان --- */
+.instagram { 
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); 
+  box-shadow: 0 4px 10px rgba(220, 39, 67, 0.3);
+}
+.tiktok { 
+  background: #000; 
+  box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3); /* لمسة سماوي */
+}
+.whatsapp { 
+  background: #25d366; 
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+.discord { 
+  background: #7289da; 
+  box-shadow: 0 4px 10px rgba(114, 137, 218, 0.3);
+}
+
+/* تنسيق زر تغيير الوضع */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+  z-index: 100;
+  font-size: 0.9rem;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* تنسيق اللوحة الزجاجية للعنوان */
+.banner-bg {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 30px;
+  /* إضافة إضاءة خفيفة للعنوان تناسب جو النار */
+  box-shadow: 0 0 15px rgb(207, 42, 42) , 0 0 30px rgb(224, 112, 70) ;
+}
+
+.banner-bg h1 { 
+  margin: 0; 
+  font-size: 1.8rem; 
+  letter-spacing: 3px; 
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
